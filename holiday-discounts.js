@@ -63,7 +63,7 @@
     ? (eligibleToday?'AVAILABLE NOW':withinHolidayDates?'VALID DURING OPEN HOURS':'NOT VALID TODAY')
     : (openToday?'AVAILABLE NOW':'VALID DURING OPEN HOURS');
   const offerFineprint=holiday
-    ? 'Holiday promotions are 20% off during the listed weekdays and open hours, excluding November 26–27. Wedding gowns are offered separately at up to 10% off per purchase. Offers cannot be combined. Confirm eligibility in store.'
+    ? 'Holiday promotions are 20% off during the listed weekdays and open hours, excluding November 26–27. Wedding gown services are offered separately at up to 10% off. Offers cannot be combined. Confirm eligibility in store.'
     : 'First-time alterations only. 10% off during regular business days and open hours. Cannot be combined with other discounts. Confirm eligibility in store.';
 
   const storageKey='cv-holiday-promo-dismissed-v6-'+offer.id+'-'+status;
@@ -96,7 +96,7 @@
         <p class="cv-holiday-details" id="cv-holiday-details"></p>
       </div>
       <div class="cv-holiday-welcome">
-        <div><strong>Wedding Gowns Only</strong><small>Up to 10% off per purchase · Open business days and hours</small></div>
+        <div><strong>Wedding Gowns Only</strong><small>Up to 10% off services · Open business days and hours</small></div>
         <strong class="cv-holiday-welcome-percent">UP TO 10% OFF</strong>
       </div>
       <a class="cv-holiday-action" href="index.html#contact">Contact Us or come in store to claim.</a>
