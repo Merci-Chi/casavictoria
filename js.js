@@ -27,7 +27,7 @@ if(!window.matchMedia('(prefers-reduced-motion:reduce)').matches){const bg=docum
   });
   dialog.querySelectorAll('a.maps-dialog-option').forEach(a=>a.addEventListener('click',()=>{hide()}));
   copy.addEventListener('click',async()=>{
-    const address='2202 W Charleston Blvd, Las Vegas, NV 89102';
+    const address='2202 W Charleston Blvd, Suite 15, Las Vegas, NV 89102';
     try{
       if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(address)}
       else{const field=document.createElement('textarea');field.value=address;field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();const ok=document.execCommand('copy');field.remove();if(!ok)throw Error('Copy unavailable')}
@@ -64,8 +64,8 @@ if(!window.matchMedia('(prefers-reduced-motion:reduce)').matches){const bg=docum
   const button=document.querySelector('.maps-share-directions');
   const modal=document.getElementById('maps-choice-dialog');
   if(!button||!modal)return;
-  const link='https://www.google.com/maps/dir/?api=1&destination=2202%20W%20Charleston%20Blvd%2C%20Las%20Vegas%2C%20NV%2089102';
-  const address='2202 W Charleston Blvd, Las Vegas, NV 89102';
+  const link='https://www.google.com/maps/dir/?api=1&destination=2202%20W%20Charleston%20Blvd%2C%20Suite%2015%2C%20Las%20Vegas%2C%20NV%2089102';
+  const address='2202 W Charleston Blvd, Suite 15, Las Vegas, NV 89102';
   const help=modal.querySelector('.maps-dialog-help');
   async function copyLink(){
     try {
