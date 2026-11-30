@@ -76,12 +76,15 @@
   coupon.className='cv-holiday-coupon';
   coupon.setAttribute('aria-label','Open upcoming coupons and discounts');
   coupon.setAttribute('title','Upcoming Coupons');
+  coupon.setAttribute('aria-haspopup','dialog');
+  coupon.setAttribute('aria-controls','cv-holiday-dialog');
   coupon.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 1 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 1 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M9 9h.01"/><path d="m15 9-6 6"/><path d="M15 15h.01"/></svg>';
   coupon.hidden=true;
   document.body.append(coupon);
 
   const dialog=document.createElement('div');
   dialog.className='cv-holiday-backdrop';
+  dialog.id='cv-holiday-dialog';
   dialog.hidden=true;
   dialog.innerHTML=`
     <section class="cv-holiday-popup ${offer.theme==='black-friday'?'is-black-friday':''}" role="dialog" aria-modal="true" aria-labelledby="cv-holiday-heading" aria-describedby="cv-holiday-details" tabindex="-1">
@@ -136,7 +139,7 @@
     try{sessionStorage.setItem(storageKey,'1');}catch(_){}
     dialog.classList.remove('is-visible');
     document.body.style.overflow=previousOverflow;
-    window.setTimeout(()=>{if(!isOpen)dialog.hidden=true;},280);
+    dialog.hidden=true;
     showCoupon();
     coupon.focus({preventScroll:true});
   }
@@ -155,6 +158,6 @@
   if(alreadyDismissed){
     showCoupon();
   }else{
-    window.setTimeout(()=>{if(dialog.isConnected)open();},1500);
+    showCoupon();
   }
 })();
