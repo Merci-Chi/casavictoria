@@ -16,7 +16,7 @@
  next?.addEventListener('click',()=>{move(1);play()});
  vp.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1);play()}});
  vp.addEventListener('mouseenter',stop);vp.addEventListener('mouseleave',play);
- vp.addEventListener('focusin',e=>{stop();e.target.closest('.cv-review-card')?.scrollIntoView({block:'nearest',inline:'nearest'});});vp.addEventListener('focusout',e=>{if(!vp.contains(e.relatedTarget))play()});
+ vp.addEventListener('focusin',e=>{stop();const card=e.target.closest('.cv-review-card');if(card){const a=card.getBoundingClientRect(),b=vp.getBoundingClientRect();if(a.left<b.left)vp.scrollLeft+=a.left-b.left;else if(a.right>b.right)vp.scrollLeft+=a.right-b.right;}});vp.addEventListener('focusout',e=>{if(!vp.contains(e.relatedTarget))play()});
  let sx=null;
  vp.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;stop()},{passive:true});
  vp.addEventListener('touchend',e=>{if(sx!==null){const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)move(dx<0?1:-1);sx=null}play()},{passive:true});
