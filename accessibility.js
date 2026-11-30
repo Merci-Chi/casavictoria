@@ -25,6 +25,16 @@
     managed.clear();
     sync();
   }
+  // Use native Tab navigation outside dialogs; keep section shortcuts explicit.
+  document.addEventListener('click',e=>{
+    const link=e.target.closest('a[href^="#"]');
+    if(!link||link.classList.contains('cv-skip-link')||link.getAttribute('role')==='tab')return;
+    const target=document.getElementById(link.hash.slice(1));
+    if(target&&['SECTION','MAIN','HEADER'].includes(target.tagName)){
+      target.tabIndex=-1;
+      requestAnimationFrame(()=>target.focus({preventScroll:true}));
+    }
+  });
   let queued=false;
   const schedule=()=>{if(!queued){queued=true;queueMicrotask(()=>{queued=false;refresh()});}};
   new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
