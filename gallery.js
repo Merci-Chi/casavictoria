@@ -21,10 +21,13 @@
     btn.className='portfolio-photo cv-client-photo is-loading';
     btn.dataset.img=record.src;
     if(record.caption)btn.dataset.caption=record.caption;
+    const category=Object.keys(manifests.categories).find(k=>manifests.categories[k].some(p=>p.name===record.name))||name;
     const recordLabel=record.label||record.name.replace(/\.(png|jpe?g|webp)$/i,'');
-    btn.setAttribute('aria-label','View '+name+' photo '+recordLabel);
+    const description=record.alt||category+' gallery photo '+recordLabel;
+    btn.dataset.caption=record.caption||description;
+    btn.setAttribute('aria-label','Enlarge: '+description);
     const img=document.createElement('img');
-    img.alt=record.alt||(name+' photo '+recordLabel);
+    img.alt=description;
     img.loading='lazy';img.decoding='async';img.src=record.src;
     img.addEventListener('load',()=>{btn.classList.remove('is-loading');registerPhotoResult(record.src,true);});
     img.addEventListener('error',()=>{btn.classList.remove('is-loading');btn.classList.add('is-error');btn.disabled=true;registerPhotoResult(record.src,false);});
@@ -73,7 +76,7 @@
     const active=sections.has(id)?id:'category-all';
     tabs.forEach((tab,i)=>{
       const selected=tab.hash.slice(1)===active;
-      tab.setAttribute('aria-selected',String(selected));tab.tabIndex=selected?0:-1;
+      tab.setAttribute('aria-selected',String(selected));tab.tabIndex=0;
       tab.classList.toggle('is-active',selected);
       const panel=sections.get(tab.hash.slice(1));if(panel)panel.hidden=!selected;
     });
