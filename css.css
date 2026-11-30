@@ -2361,3 +2361,14 @@ html[data-language="es"] .header .cv-header-motto .brand-tagline-translation{
 .reviews .review-provider-google .provider-google-logo{width:46px!important;min-width:46px!important;max-width:46px!important;height:46px!important;flex:0 0 46px!important;}
 .reviews .review-provider-yelp .cv-yelp-brand-logo{display:block!important;width:42px!important;max-width:42px!important;height:42px!important;object-fit:contain!important;}
 .cv-review-source .cv-review-brand-icon{width:22px!important;height:22px!important;object-fit:contain!important;}
+
+/* Accessible PNG-only brand and keyboard navigation */
+.header .brand .cv-full-logo{display:block;width:clamp(115px,15vw,220px);height:76px;object-fit:contain;object-position:left center;flex:none}
+@media(max-width:760px){.header .brand .cv-full-logo{width:clamp(76px,22vw,140px);height:50px}}
+.cv-skip-link{position:fixed;top:8px;left:8px;z-index:2147483647;padding:12px 18px;background:#fff;color:#17261d;transform:translateY(-150%)}
+.cv-skip-link:focus{transform:none}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #fff!important;outline-offset:3px;box-shadow:0 0 0 6px #183b2a!important}
+[hidden]{display:none!important}
+.cv-reviews-viewport{overflow-x:auto!important;scrollbar-width:thin;scroll-behavior:auto}
+.cv-review-card{scroll-margin:8px}
+#main{scroll-margin-top:120px}
