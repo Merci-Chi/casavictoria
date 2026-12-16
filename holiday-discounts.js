@@ -5,10 +5,12 @@
   const parts=Object.fromEntries(dateParts.formatToParts(new Date()).map(p=>[p.type,p.value]));
   const today=`${parts.year}-${parts.month}-${parts.day}`;
   const minutesNow=Number(parts.hour)*60+Number(parts.minute);
+  const closureDate='2026-12-16';
+  const closedToday=today===closureDate;
   // Monday–Thursday 11 AM–7 PM; Friday 10 AM–5 PM (Las Vegas local time).
-  const openToday=['Mon','Tue','Wed','Thu'].includes(parts.weekday)
+  const openToday=!closedToday&&(['Mon','Tue','Wed','Thu'].includes(parts.weekday)
     ? minutesNow>=11*60&&minutesNow<19*60
-    : parts.weekday==='Fri'&&minutesNow>=10*60&&minutesNow<17*60;
+    : parts.weekday==='Fri'&&minutesNow>=10*60&&minutesNow<17*60);
 
   // Featured coupon calendar uses Las Vegas local dates. Offers can be
   // previewed on any day; redemption is limited to the advertised open days.
@@ -56,10 +58,10 @@
     services:'First-Time Alterations · 10% Off'
   };
   // Coupons are never redeemable on weekends or on the November 26–27 closure.
-  const closedForPromotion=today==='2026-11-26'||today==='2026-11-27'||['Sat','Sun'].includes(parts.weekday);
+  const closedForPromotion=closedToday||today==='2026-11-26'||today==='2026-11-27'||['Sat','Sun'].includes(parts.weekday);
   const eligibleToday=holiday && today>=holiday.starts && today<=holiday.ends && !closedForPromotion && openToday;
   const withinHolidayDates=holiday && today>=holiday.starts && today<=holiday.ends && !closedForPromotion;
-  const status=holiday
+  const status=closedToday?'CLOSED TODAY':holiday
     ? (eligibleToday?'AVAILABLE NOW':withinHolidayDates?'VALID DURING OPEN HOURS':'NOT VALID TODAY')
     : (openToday?'AVAILABLE NOW':'VALID DURING OPEN HOURS');
   const offerFineprint=holiday
@@ -155,9 +157,56 @@
       else if(!e.shiftKey&&index===controls.length-1){e.preventDefault();controls[0].focus();}
     }
   });
-  if(alreadyDismissed){
-    showCoupon();
-  }else{
-    showCoupon();
+  // Temporary closure notice: December 16, 2026 in Las Vegas.
+  // Reuse the coupon's modal styling and show once per browser session.
+  function showClosureNotice(){
+    const closureKey='cv-closure-dismissed-'+closureDate;
+    try{if(sessionStorage.getItem(closureKey)==='1')return false;}catch(_){}
+    const notice=document.createElement('div');
+    notice.className='cv-holiday-backdrop';
+    notice.id='cv-closure-dialog';
+    notice.innerHTML=`
+      <section class="cv-holiday-popup" role="dialog" aria-modal="true" aria-labelledby="cv-closure-heading" aria-describedby="cv-closure-details" tabindex="-1">
+        <button type="button" class="cv-holiday-close" aria-label="Close notice">×</button>
+        <p class="cv-holiday-eyebrow">CASA-VICTORIA</p>
+        <h2 id="cv-closure-heading">Closed Today</h2>
+        <div class="cv-holiday-feature">
+          <h3 class="cv-holiday-feature-title">Wednesday, December 16</h3>
+          <p class="cv-holiday-details" id="cv-closure-details">Casa-Victoria will be closed today. We apologize for any inconvenience and thank you for your understanding.</p>
+        </div>
+        <button type="button" class="cv-holiday-action">Understood</button>
+      </section>`;
+    const originalOverflow=document.body.style.overflow;
+    const closeButton=notice.querySelector('.cv-holiday-close');
+    const acknowledge=notice.querySelector('.cv-holiday-action');
+    let expiryTimer;
+    document.body.append(notice);
+    document.body.style.overflow='hidden';
+    window.requestAnimationFrame(()=>notice.classList.add('is-visible'));
+    closeButton.focus({preventScroll:true});
+    function dismiss(){
+      if(!notice.isConnected)return;
+      clearTimeout(expiryTimer);
+      try{sessionStorage.setItem(closureKey,'1');}catch(_){}
+      notice.remove();
+      document.body.style.overflow=originalOverflow;
+      showCoupon();
+      coupon.focus({preventScroll:true});
+    }
+    closeButton.addEventListener('click',dismiss);
+    acknowledge.addEventListener('click',dismiss);
+    notice.addEventListener('click',e=>{if(e.target===notice)dismiss();});
+    notice.addEventListener('keydown',e=>{
+      if(e.key==='Escape'){e.preventDefault();dismiss();}
+      if(e.key==='Tab'){
+        if(e.shiftKey&&document.activeElement===closeButton){e.preventDefault();acknowledge.focus();}
+        else if(!e.shiftKey&&document.activeElement===acknowledge){e.preventDefault();closeButton.focus();}
+      }
+    });
+    // The notice also closes if someone leaves the page open past local midnight.
+    const expires=Date.parse('2026-12-17T00:00:00-08:00');
+    expiryTimer=setTimeout(dismiss,Math.max(0,expires-Date.now()));
+    return true;
   }
+  if(!closedToday||!showClosureNotice())showCoupon();
 })();
