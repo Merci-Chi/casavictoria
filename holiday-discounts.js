@@ -172,7 +172,7 @@
         <h2 id="cv-closure-heading">Closed Today</h2>
         <div class="cv-holiday-feature">
           <h3 class="cv-holiday-feature-title">Wednesday, December 16</h3>
-          <p class="cv-holiday-details" id="cv-closure-details">Casa-Victoria will be closed today. We apologize for any inconvenience and thank you for your understanding.</p>
+          <p class="cv-holiday-details" id="cv-closure-details">Casa-Victoria will be closed today. We apologize for any inconvenience and thank you for your understanding. Happy Holidays!</p>
         </div>
         <button type="button" class="cv-holiday-action">Understood</button>
       </section>`;
