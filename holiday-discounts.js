@@ -169,12 +169,11 @@
       <section class="cv-holiday-popup" role="dialog" aria-modal="true" aria-labelledby="cv-closure-heading" aria-describedby="cv-closure-details" tabindex="-1">
         <button type="button" class="cv-holiday-close" aria-label="Close notice">×</button>
         <p class="cv-holiday-eyebrow">CASA-VICTORIA</p>
-        <h2 id="cv-closure-heading">Closed Today</h2>
+        <h2 id="cv-closure-heading">Cerrado hoy · Closed Today</h2>
         <div class="cv-holiday-feature">
-          <h3 class="cv-holiday-feature-title">Wednesday, December 16</h3>
-          <p class="cv-holiday-details" id="cv-closure-details">Casa-Victoria will be closed today. We apologize for any inconvenience and thank you for your understanding. Happy Holidays!</p>
+          <p class="cv-holiday-details notranslate" id="cv-closure-details" translate="no"><span lang="es">Aviso: Estaremos cerrados hoy, miércoles 16 de diciembre. Reabriremos mañana en nuestro horario habitual. ¡Gracias por su comprensión!</span><br><br><span lang="en">Notice: We are closed today, Wednesday, December 16th. We will reopen tomorrow during normal business hours. Thank you for your understanding!</span><br><br><strong><span lang="es">¡Felices fiestas!</span> / <span lang="en">Happy Holidays!</span> 🎄🎁✨</strong></p>
         </div>
-        <button type="button" class="cv-holiday-action">Understood</button>
+        <button type="button" class="cv-holiday-action notranslate" translate="no">Entendido / Understood</button>
       </section>`;
     const originalOverflow=document.body.style.overflow;
     const closeButton=notice.querySelector('.cv-holiday-close');
