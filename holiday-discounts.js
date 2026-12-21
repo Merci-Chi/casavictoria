@@ -40,7 +40,8 @@
       title:'Christmas Special',
       starts:'2026-12-21', ends:'2026-12-30',
       previewStarts:'2026-12-14', previewEnds:'2026-12-30',
-      dates:'December 21–25 & 28–30, 2026 · Weekdays During Open Hours',
+      excludedDates:['2026-12-25'],
+      dates:'December 21–24 & 28–30, 2026 · Weekdays During Open Hours',
       theme:'holiday',
       percent:20,
       services:'Holiday Promotion'
@@ -59,8 +60,8 @@
   };
   // Coupons are never redeemable on weekends or on the November 26–27 closure.
   const closedForPromotion=closedToday||today==='2026-11-26'||today==='2026-11-27'||['Sat','Sun'].includes(parts.weekday);
-  const eligibleToday=holiday && today>=holiday.starts && today<=holiday.ends && !closedForPromotion && openToday;
-  const withinHolidayDates=holiday && today>=holiday.starts && today<=holiday.ends && !closedForPromotion;
+  const withinHolidayDates=holiday && today>=holiday.starts && today<=holiday.ends && !closedForPromotion && !holiday.excludedDates?.includes(today);
+  const eligibleToday=withinHolidayDates && openToday;
   const status=closedToday?'CLOSED TODAY':holiday
     ? (eligibleToday?'AVAILABLE NOW':withinHolidayDates?'VALID DURING OPEN HOURS':'NOT VALID TODAY')
     : (openToday?'AVAILABLE NOW':'VALID DURING OPEN HOURS');
