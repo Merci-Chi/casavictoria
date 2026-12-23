@@ -1,0 +1,13 @@
+/* Temporary bilingual holiday hours, matching Casa-Victoria's green and gold palette. */
+.cv-holiday-hours{position:relative;z-index:3;display:flex;align-items:center;justify-content:center;gap:clamp(18px,4vw,60px);padding:14px 5%;background:#23382f;color:#fff9ed;border-bottom:1px solid #93794e;text-align:center;line-height:1.4;font-family:'DM Sans',sans-serif}
+.cv-holiday-title{font-weight:700;font-size:13px;color:#ead5a9;letter-spacing:.045em;text-transform:uppercase}
+.cv-holiday-title span,.cv-holiday-date span{display:block}
+.cv-holiday-title span+span{font-size:10px;font-weight:600;letter-spacing:.025em}
+.cv-holiday-list{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,48px);flex-wrap:wrap}
+.cv-holiday-date{font-size:13px;line-height:1.45}
+.cv-holiday-date span+span{font-size:11px}
+.cv-holiday-contact{margin-top:12px;padding:10px;border:1px solid #93794e;border-radius:7px}
+.cv-holiday-contact-title{display:block;font-size:13px;margin-bottom:8px}
+.cv-holiday-contact .cv-holiday-date+.cv-holiday-date{margin-top:7px}
+[data-cv-closure-notice][hidden],[data-cv-closure-date][hidden]{display:none!important}
+@media(max-width:650px){.cv-holiday-hours{flex-direction:column;gap:7px;padding:10px 12px}.cv-holiday-list{gap:6px 14px}.cv-holiday-date{font-size:12px}.cv-holiday-title{font-size:11px}}

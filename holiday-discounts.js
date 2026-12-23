@@ -5,8 +5,25 @@
   const parts=Object.fromEntries(dateParts.formatToParts(new Date()).map(p=>[p.type,p.value]));
   const today=`${parts.year}-${parts.month}-${parts.day}`;
   const minutesNow=Number(parts.hour)*60+Number(parts.minute);
-  const closureDate='2026-12-16';
-  const closedToday=today===closureDate;
+  const closures={
+    '2026-12-16':{
+      es:'Aviso: Estaremos cerrados hoy, miércoles 16 de diciembre. Reabriremos mañana en nuestro horario habitual. ¡Gracias por su comprensión!',
+      en:'Notice: We are closed today, Wednesday, December 16th. We will reopen tomorrow during normal business hours. Thank you for your understanding!',
+      expires:'2026-12-17T00:00:00-08:00'
+    },
+    '2026-12-25':{
+      es:'Estaremos cerrados hoy, 25 de diciembre, por Navidad. ¡Gracias por su comprensión!',
+      en:'We are closed today, December 25, for Christmas Day. Thank you for your understanding!',
+      expires:'2026-12-26T00:00:00-08:00'
+    },
+    '2027-01-01':{
+      es:'Estaremos cerrados hoy, 1 de enero, por Año Nuevo. ¡Gracias por su comprensión!',
+      en:"We are closed today, January 1, for New Year's Day. Thank you for your understanding!",
+      expires:'2027-01-02T00:00:00-08:00'
+    }
+  };
+  const closure=closures[today];
+  const closedToday=Boolean(closure);
   // Monday–Thursday 11 AM–7 PM; Friday 10 AM–5 PM (Las Vegas local time).
   const openToday=!closedToday&&(['Mon','Tue','Wed','Thu'].includes(parts.weekday)
     ? minutesNow>=11*60&&minutesNow<19*60
@@ -158,10 +175,10 @@
       else if(!e.shiftKey&&index===controls.length-1){e.preventDefault();controls[0].focus();}
     }
   });
-  // Temporary closure notice: December 16, 2026 in Las Vegas.
+  // Temporary closure notices use the shop's Las Vegas dates.
   // Reuse the coupon's modal styling and show once per browser session.
   function showClosureNotice(){
-    const closureKey='cv-closure-dismissed-'+closureDate;
+    const closureKey='cv-closure-dismissed-'+today;
     try{if(sessionStorage.getItem(closureKey)==='1')return false;}catch(_){}
     const notice=document.createElement('div');
     notice.className='cv-holiday-backdrop';
@@ -172,7 +189,7 @@
         <p class="cv-holiday-eyebrow">CASA-VICTORIA</p>
         <h2 id="cv-closure-heading">Cerrado hoy · Closed Today</h2>
         <div class="cv-holiday-feature">
-          <p class="cv-holiday-details notranslate" id="cv-closure-details" translate="no"><span lang="es">Aviso: Estaremos cerrados hoy, miércoles 16 de diciembre. Reabriremos mañana en nuestro horario habitual. ¡Gracias por su comprensión!</span><br><br><span lang="en">Notice: We are closed today, Wednesday, December 16th. We will reopen tomorrow during normal business hours. Thank you for your understanding!</span><br><br><strong><span lang="es">¡Felices fiestas!</span> / <span lang="en">Happy Holidays!</span> 🎄🎁✨</strong></p>
+          <p class="cv-holiday-details notranslate" id="cv-closure-details" translate="no"><span lang="es">${closure.es}</span><br><br><span lang="en">${closure.en}</span><br><br><strong><span lang="es">¡Felices fiestas!</span> / <span lang="en">Happy Holidays!</span> 🎄🎁✨</strong></p>
         </div>
         <button type="button" class="cv-holiday-action notranslate" translate="no">Entendido / Understood</button>
       </section>`;
@@ -204,7 +221,7 @@
       }
     });
     // The notice also closes if someone leaves the page open past local midnight.
-    const expires=Date.parse('2026-12-17T00:00:00-08:00');
+    const expires=Date.parse(closure.expires);
     expiryTimer=setTimeout(dismiss,Math.max(0,expires-Date.now()));
     return true;
   }
